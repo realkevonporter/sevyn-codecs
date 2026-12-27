@@ -80,6 +80,17 @@ Sister replacement repos live under
 [github.com/realkevonporter](https://github.com/realkevonporter) with the
 `sevyn-` prefix.
 
+## Round 2 (2026-12-27): streaming demux, seek index, ABR ladder
+
+`src/streaming.rs` — push-based incremental Ogg and IVF demuxers (feed
+arbitrary chunks, get complete packets; verified byte-by-byte with bounded
+buffering, truncation is an error not silent loss), Ogg page writer
+round-tripping CRC, IVF writer + seek index (binary-search seek), Opus TOC
+packet parsing (mode/bandwidth/frame duration without decoding), and an
+adaptive-bitrate ladder (1080p30 top rung 4,977 kbps video by a 0.08
+bits-per-pixel AV1 model) with throughput-based rung picking and HLS-style
+master manifest generation. 9 tests.
+
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE). Adopted open libraries keep
