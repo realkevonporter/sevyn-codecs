@@ -21,6 +21,8 @@
 //! verification. No H.264/HEVC/AAC patent-pool path is load-bearing here;
 //! residual AV1 patent-claim risk is stated in the README, not hidden.
 
+pub mod streaming;
+
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
