@@ -1,0 +1,8 @@
+[package]
+name = "sevyn-codecs"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "AV1 + Opus media path tooling: encoder probing, game-cutscene presets, Ogg/Opus and IVF stream parsing, round-trip verification. Royalty-free codecs only."
+
+[dependencies]
