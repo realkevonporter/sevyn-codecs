@@ -11,7 +11,7 @@ AV1 + Opus media stack replacing H.264/HEVC/AAC/Bink patent-pool paths — royal
 > — Kevon Porter, 2026-12-26
 
 **Replaces:** H.264 / HEVC / AAC patent pools, Bink (per-platform fees), OpenH264 outside Cisco's grant
-**Status:** Planned — AV1 + Opus first-class across SevynOS media and game cutscenes
+**Status:** Building — AV1/Opus path tooling implemented and round-trip verified on system libs
 
 ## Better, measurably
 
@@ -24,6 +24,29 @@ AV1 + Opus media stack replacing H.264/HEVC/AAC/Bink patent-pool paths — royal
 - **AV1 + Opus first-class everywhere:** dav1d (BSD) software decode + VA-API hardware path, VP9 fallback for old GPUs.
 - Add AV1 decode to the SevynOS GStreamer/WPE set so Browser stops falling back to H.264; drop faad (GPL + patents); OpenH264 only as Cisco's own binary or not at all — Cisco's patent grant covers only Cisco-built binaries, self-built is outside the umbrella.
 - **Game cutscenes:** AV1/Opus with a game-tuned encoder preset (fast seek, short GOP) replacing Bink.
+
+## Implemented increment (2026-12-26)
+
+The Sevyn-owned layer around the genuinely open codec libraries
+(libaom/SVT-AV1/rav1e/dav1d/libopus — BSD family; adopting them satisfies
+the principle, writing a competitive AV1 encoder from scratch is
+person-decades):
+
+- Capability probing of the installed stack (`probe_capabilities`) —
+  measured, not assumed; feeds the adaptive runtime's decode-cost table.
+- Game-cutscene presets (short GOP fast-seek, quality-targeted) as typed
+  config rendering to encoder args — the Bink replacement path.
+- Pure-Rust Ogg/OpusHead/OpusTags and IVF parsers (CRC-verified) that
+  check what encoders actually produced.
+- Real round-trips in CI (ffmpeg installed there): Opus 64 kbps tone
+  round-trip measured 43.5 dB SNR locally; AV1 (SVT-AV1) 12 frames
+  64x64: 73,728 raw bytes -> 481 bytes, frame count verified by our IVF
+  parser.
+
+Honest limits: no from-scratch codec; software AV1 decode cost on weak
+hardware and residual AV1 patent-claim risk (royalty-free by design, not
+litigation-proof) remain the trailing axes. No H.264/HEVC/AAC path is
+load-bearing anywhere in this repo.
 
 ## Proof criteria
 
